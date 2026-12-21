@@ -1,0 +1,6 @@
+{
+  "name": "AgriScope India — AI Revolution in Indian Agriculture",
+  "description": "Publication-grade market research monograph analyzing systemic inefficiencies, AI opportunities, competitive landscape, regulatory frameworks, and financial models for Indian agriculture.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

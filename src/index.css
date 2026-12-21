@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-paper: #F7F5F0;
+  --color-paper-muted: #EFECE5;
+  --color-ink: #1A1917;
+  --color-ink-muted: #5C5850;
+  --color-rule: #E3DFD6;
+  --color-forest: #1B4332;
+  --color-forest-soft: #E9EFEA;
+  --color-ochre: #8C5A18;
+  --color-ochre-soft: #F5EFE4;
+  --color-slate-ink: #274469;
+  --color-slate-soft: #EBF0F5;
+  --color-clay: #8F3424;
+  --color-clay-soft: #F6ECEA;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--color-paper);
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: #1B4332;
+    color: #F7F5F0;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth print formatting for PDF export */
+@media print {
+  header,
+  .no-print {
+    display: none !important;
+  }
+
+  html, body {
+    background: #FFFFFF !important;
+    color: #1A1917 !important;
+    font-size: 11pt;
+  }
+
+  section {
+    break-inside: avoid-page;
+    page-break-inside: avoid;
+    padding-top: 1.5rem !important;
+    padding-bottom: 1.5rem !important;
+  }
+
+  .print-shadow-none {
+    box-shadow: none !important;
+    border: 1px solid #D6D1C7 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
